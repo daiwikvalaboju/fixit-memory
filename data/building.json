@@ -1,0 +1,356 @@
+{
+  "name": "Green Meadows Residency",
+  "city": "Gachibowli, Hyderabad",
+  "flats": [
+    {
+      "flat": "101",
+      "floor": 1,
+      "water_line": 1,
+      "geyser_installed": 2019,
+      "tenant": "Aarav Sharma"
+    },
+    {
+      "flat": "102",
+      "floor": 1,
+      "water_line": 2,
+      "geyser_installed": 2019,
+      "tenant": "Priya Reddy"
+    },
+    {
+      "flat": "103",
+      "floor": 1,
+      "water_line": 3,
+      "geyser_installed": 2021,
+      "tenant": "Karthik Iyer"
+    },
+    {
+      "flat": "104",
+      "floor": 1,
+      "water_line": 4,
+      "geyser_installed": 2020,
+      "tenant": "Sneha Patel"
+    },
+    {
+      "flat": "105",
+      "floor": 1,
+      "water_line": 5,
+      "geyser_installed": 2020,
+      "tenant": "Rohit Verma"
+    },
+    {
+      "flat": "106",
+      "floor": 1,
+      "water_line": 6,
+      "geyser_installed": 2020,
+      "tenant": "Ananya Rao"
+    },
+    {
+      "flat": "107",
+      "floor": 1,
+      "water_line": 7,
+      "geyser_installed": 2019,
+      "tenant": "Vikram Singh"
+    },
+    {
+      "flat": "108",
+      "floor": 1,
+      "water_line": 8,
+      "geyser_installed": 2023,
+      "tenant": "Divya Nair"
+    },
+    {
+      "flat": "109",
+      "floor": 1,
+      "water_line": 9,
+      "geyser_installed": 2019,
+      "tenant": "Arjun Mehta"
+    },
+    {
+      "flat": "110",
+      "floor": 1,
+      "water_line": 10,
+      "geyser_installed": 2023,
+      "tenant": "Kavya Menon"
+    },
+    {
+      "flat": "201",
+      "floor": 2,
+      "water_line": 1,
+      "geyser_installed": 2022,
+      "tenant": "Sai Teja"
+    },
+    {
+      "flat": "202",
+      "floor": 2,
+      "water_line": 2,
+      "geyser_installed": 2019,
+      "tenant": "Meera Joshi"
+    },
+    {
+      "flat": "203",
+      "floor": 2,
+      "water_line": 3,
+      "geyser_installed": 2019,
+      "tenant": "Rahul Gupta"
+    },
+    {
+      "flat": "204",
+      "floor": 2,
+      "water_line": 4,
+      "geyser_installed": 2019,
+      "tenant": "Pooja Kulkarni"
+    },
+    {
+      "flat": "205",
+      "floor": 2,
+      "water_line": 5,
+      "geyser_installed": 2015,
+      "tenant": "Aditya Kapoor"
+    },
+    {
+      "flat": "206",
+      "floor": 2,
+      "water_line": 6,
+      "geyser_installed": 2020,
+      "tenant": "Lavanya Krishnan"
+    },
+    {
+      "flat": "207",
+      "floor": 2,
+      "water_line": 7,
+      "geyser_installed": 2023,
+      "tenant": "Nikhil Jain"
+    },
+    {
+      "flat": "208",
+      "floor": 2,
+      "water_line": 8,
+      "geyser_installed": 2023,
+      "tenant": "Swathi Goud"
+    },
+    {
+      "flat": "209",
+      "floor": 2,
+      "water_line": 9,
+      "geyser_installed": 2019,
+      "tenant": "Harsha Vardhan"
+    },
+    {
+      "flat": "210",
+      "floor": 2,
+      "water_line": 10,
+      "geyser_installed": 2023,
+      "tenant": "Deepika Pillai"
+    },
+    {
+      "flat": "301",
+      "floor": 3,
+      "water_line": 1,
+      "geyser_installed": 2020,
+      "tenant": "Manoj Yadav"
+    },
+    {
+      "flat": "302",
+      "floor": 3,
+      "water_line": 2,
+      "geyser_installed": 2023,
+      "tenant": "Ishita Bose"
+    },
+    {
+      "flat": "303",
+      "floor": 3,
+      "water_line": 3,
+      "geyser_installed": 2022,
+      "tenant": "Pranav Desai"
+    },
+    {
+      "flat": "304",
+      "floor": 3,
+      "water_line": 4,
+      "geyser_installed": 2020,
+      "tenant": "Keerthi Chowdary"
+    },
+    {
+      "flat": "305",
+      "floor": 3,
+      "water_line": 5,
+      "geyser_installed": 2022,
+      "tenant": "Siddharth Rao"
+    },
+    {
+      "flat": "306",
+      "floor": 3,
+      "water_line": 6,
+      "geyser_installed": 2023,
+      "tenant": "Bhavana Shetty"
+    },
+    {
+      "flat": "307",
+      "floor": 3,
+      "water_line": 7,
+      "geyser_installed": 2021,
+      "tenant": "Gautam Malhotra"
+    },
+    {
+      "flat": "308",
+      "floor": 3,
+      "water_line": 8,
+      "geyser_installed": 2019,
+      "tenant": "Ritika Agarwal"
+    },
+    {
+      "flat": "309",
+      "floor": 3,
+      "water_line": 9,
+      "geyser_installed": 2020,
+      "tenant": "Abhishek Naidu"
+    },
+    {
+      "flat": "310",
+      "floor": 3,
+      "water_line": 10,
+      "geyser_installed": 2022,
+      "tenant": "Shruti Hegde"
+    },
+    {
+      "flat": "401",
+      "floor": 4,
+      "water_line": 1,
+      "geyser_installed": 2021,
+      "tenant": "Varun Saxena"
+    },
+    {
+      "flat": "402",
+      "floor": 4,
+      "water_line": 2,
+      "geyser_installed": 2021,
+      "tenant": "Nandini Murthy"
+    },
+    {
+      "flat": "403",
+      "floor": 4,
+      "water_line": 3,
+      "geyser_installed": 2020,
+      "tenant": "Kiran Kumar"
+    },
+    {
+      "flat": "404",
+      "floor": 4,
+      "water_line": 4,
+      "geyser_installed": 2020,
+      "tenant": "Tanvi Bhatt"
+    },
+    {
+      "flat": "405",
+      "floor": 4,
+      "water_line": 5,
+      "geyser_installed": 2021,
+      "tenant": "Ajay Prasad"
+    },
+    {
+      "flat": "406",
+      "floor": 4,
+      "water_line": 6,
+      "geyser_installed": 2019,
+      "tenant": "Sravani Reddy"
+    },
+    {
+      "flat": "407",
+      "floor": 4,
+      "water_line": 7,
+      "geyser_installed": 2019,
+      "tenant": "Mohit Arora"
+    },
+    {
+      "flat": "408",
+      "floor": 4,
+      "water_line": 8,
+      "geyser_installed": 2016,
+      "tenant": "Anjali Das"
+    },
+    {
+      "flat": "409",
+      "floor": 4,
+      "water_line": 9,
+      "geyser_installed": 2019,
+      "tenant": "Rakesh Varma"
+    },
+    {
+      "flat": "410",
+      "floor": 4,
+      "water_line": 10,
+      "geyser_installed": 2021,
+      "tenant": "Pallavi Sinha"
+    },
+    {
+      "flat": "501",
+      "floor": 5,
+      "water_line": 1,
+      "geyser_installed": 2021,
+      "tenant": "Yash Thakur"
+    },
+    {
+      "flat": "502",
+      "floor": 5,
+      "water_line": 2,
+      "geyser_installed": 2023,
+      "tenant": "Gayatri Rao"
+    },
+    {
+      "flat": "503",
+      "floor": 5,
+      "water_line": 3,
+      "geyser_installed": 2021,
+      "tenant": "Sandeep Mishra"
+    },
+    {
+      "flat": "504",
+      "floor": 5,
+      "water_line": 4,
+      "geyser_installed": 2019,
+      "tenant": "Revathi Subramanian"
+    },
+    {
+      "flat": "505",
+      "floor": 5,
+      "water_line": 5,
+      "geyser_installed": 2022,
+      "tenant": "Naveen Goud"
+    },
+    {
+      "flat": "506",
+      "floor": 5,
+      "water_line": 6,
+      "geyser_installed": 2023,
+      "tenant": "Aishwarya Iyer"
+    },
+    {
+      "flat": "507",
+      "floor": 5,
+      "water_line": 7,
+      "geyser_installed": 2019,
+      "tenant": "Chaitanya Reddy"
+    },
+    {
+      "flat": "508",
+      "floor": 5,
+      "water_line": 8,
+      "geyser_installed": 2022,
+      "tenant": "Megha Rathi"
+    },
+    {
+      "flat": "509",
+      "floor": 5,
+      "water_line": 9,
+      "geyser_installed": 2019,
+      "tenant": "Tarun Bhatia"
+    },
+    {
+      "flat": "510",
+      "floor": 5,
+      "water_line": 10,
+      "geyser_installed": 2023,
+      "tenant": "Sowmya Raghavan"
+    }
+  ]
+}

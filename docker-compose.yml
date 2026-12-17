@@ -1,0 +1,21 @@
+# Starts a local Hindsight server that uses Groq as its LLM.
+# Run:  docker compose up -d      (needs GROQ_API_KEY in your .env file)
+# API:  http://localhost:8888     UI: http://localhost:9999
+services:
+  hindsight:
+    image: ghcr.io/vectorize-io/hindsight:latest
+    ports:
+      - "8888:8888"
+      - "9999:9999"
+    environment:
+      HINDSIGHT_API_LLM_PROVIDER: groq
+      HINDSIGHT_API_LLM_API_KEY: ${GROQ_API_KEY}
+      HINDSIGHT_API_LLM_MODEL: openai/gpt-oss-20b
+      # Uncomment if Groq's free tier gives "service_tier" errors:
+      # HINDSIGHT_API_LLM_GROQ_SERVICE_TIER: on_demand
+    volumes:
+      - hindsight-data:/home/hindsight/.pg0
+    restart: unless-stopped
+
+volumes:
+  hindsight-data:

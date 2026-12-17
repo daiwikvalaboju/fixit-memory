@@ -1,0 +1,275 @@
+[
+  {
+    "id": "C0001",
+    "date": "2026-10-01",
+    "flat": "501",
+    "category": "electrical",
+    "description": "Power keeps tripping even when only lights are on"
+  },
+  {
+    "id": "C0002",
+    "date": "2026-10-03",
+    "flat": "205",
+    "category": "carpentry",
+    "description": "Main door lock is jammed"
+  },
+  {
+    "id": "C0003",
+    "date": "2026-10-06",
+    "flat": "210",
+    "category": "electrical",
+    "description": "Power trips whenever the AC and geyser run together"
+  },
+  {
+    "id": "C0004",
+    "date": "2026-10-07",
+    "flat": "409",
+    "category": "electrical",
+    "description": "Kitchen socket is loose and sparks when plugging in"
+  },
+  {
+    "id": "C0005",
+    "date": "2026-10-08",
+    "flat": "407",
+    "category": "plumbing",
+    "description": "Bathroom drain blocked, water standing on the floor"
+  },
+  {
+    "id": "C0006",
+    "date": "2026-10-09",
+    "flat": "510",
+    "category": "appliance",
+    "description": "Geyser not heating properly"
+  },
+  {
+    "id": "C0007",
+    "date": "2026-10-10",
+    "flat": "507",
+    "category": "plumbing",
+    "description": "Bathroom tap keeps dripping even when fully closed"
+  },
+  {
+    "id": "C0008",
+    "date": "2026-10-14",
+    "flat": "302",
+    "category": "carpentry",
+    "description": "Main door lock is jammed"
+  },
+  {
+    "id": "C0009",
+    "date": "2026-10-14",
+    "flat": "103",
+    "category": "plumbing",
+    "description": "Kitchen tap leaking, can't close it properly"
+  },
+  {
+    "id": "C0010",
+    "date": "2026-10-15",
+    "flat": "405",
+    "category": "electrical",
+    "description": "MCB trips when we use the microwave and AC at the same time"
+  },
+  {
+    "id": "C0011",
+    "date": "2026-10-16",
+    "flat": "206",
+    "category": "electrical",
+    "description": "MCB trips randomly at night"
+  },
+  {
+    "id": "C0012",
+    "date": "2026-10-17",
+    "flat": "506",
+    "category": "plumbing",
+    "description": "Kitchen sink not draining"
+  },
+  {
+    "id": "C0013",
+    "date": "2026-10-17",
+    "flat": "208",
+    "category": "appliance",
+    "description": "Geyser water is only lukewarm"
+  },
+  {
+    "id": "C0014",
+    "date": "2026-10-22",
+    "flat": "402",
+    "category": "appliance",
+    "description": "Geyser not heating properly"
+  },
+  {
+    "id": "C0015",
+    "date": "2026-10-25",
+    "flat": "405",
+    "category": "plumbing",
+    "description": "Kitchen sink not draining"
+  },
+  {
+    "id": "C0016",
+    "date": "2026-10-27",
+    "flat": "110",
+    "category": "electrical",
+    "description": "Kitchen socket is loose and sparks when plugging in"
+  },
+  {
+    "id": "C0017",
+    "date": "2026-10-28",
+    "flat": "203",
+    "category": "carpentry",
+    "description": "Main door lock is jammed"
+  },
+  {
+    "id": "C0018",
+    "date": "2026-10-30",
+    "flat": "108",
+    "category": "electrical",
+    "description": "MCB trips randomly at night"
+  },
+  {
+    "id": "C0019",
+    "date": "2026-11-02",
+    "flat": "109",
+    "category": "electrical",
+    "description": "MCB trips when we use the microwave and AC at the same time"
+  },
+  {
+    "id": "C0020",
+    "date": "2026-11-03",
+    "flat": "107",
+    "category": "plumbing",
+    "description": "Water comes very slowly in bathroom and kitchen"
+  },
+  {
+    "id": "C0021",
+    "date": "2026-11-04",
+    "flat": "307",
+    "category": "plumbing",
+    "description": "Water comes very slowly in bathroom and kitchen"
+  },
+  {
+    "id": "C0022",
+    "date": "2026-11-05",
+    "flat": "105",
+    "category": "electrical",
+    "description": "Kitchen socket is loose and sparks when plugging in"
+  },
+  {
+    "id": "C0023",
+    "date": "2026-11-05",
+    "flat": "507",
+    "category": "plumbing",
+    "description": "Water comes very slowly in bathroom and kitchen"
+  },
+  {
+    "id": "C0024",
+    "date": "2026-11-10",
+    "flat": "205",
+    "category": "appliance",
+    "description": "Geyser making noise and water is cold"
+  },
+  {
+    "id": "C0025",
+    "date": "2026-11-10",
+    "flat": "303",
+    "category": "plumbing",
+    "description": "Bathroom tap keeps dripping even when fully closed"
+  },
+  {
+    "id": "C0026",
+    "date": "2026-11-11",
+    "flat": "410",
+    "category": "electrical",
+    "description": "MCB trips when we use the microwave and AC at the same time"
+  },
+  {
+    "id": "C0027",
+    "date": "2026-11-14",
+    "flat": "107",
+    "category": "appliance",
+    "description": "Geyser not heating properly"
+  },
+  {
+    "id": "C0028",
+    "date": "2026-11-15",
+    "flat": "107",
+    "category": "electrical",
+    "description": "Power keeps tripping even when only lights are on"
+  },
+  {
+    "id": "C0029",
+    "date": "2026-11-17",
+    "flat": "307",
+    "category": "electrical",
+    "description": "Kitchen socket is loose and sparks when plugging in"
+  },
+  {
+    "id": "C0030",
+    "date": "2026-11-20",
+    "flat": "105",
+    "category": "plumbing",
+    "description": "Wall next to the bathroom is wet and paint is peeling"
+  },
+  {
+    "id": "C0031",
+    "date": "2026-11-23",
+    "flat": "509",
+    "category": "electrical",
+    "description": "MCB trips when we use the microwave and AC at the same time"
+  },
+  {
+    "id": "C0032",
+    "date": "2026-11-23",
+    "flat": "107",
+    "category": "plumbing",
+    "description": "Damp patch spreading on the bedroom wall near the bathroom"
+  },
+  {
+    "id": "C0033",
+    "date": "2026-11-24",
+    "flat": "110",
+    "category": "plumbing",
+    "description": "Wall next to the bathroom is wet and paint is peeling"
+  },
+  {
+    "id": "C0034",
+    "date": "2026-11-26",
+    "flat": "302",
+    "category": "electrical",
+    "description": "MCB trips randomly at night"
+  },
+  {
+    "id": "C0035",
+    "date": "2026-11-28",
+    "flat": "107",
+    "category": "appliance",
+    "description": "Geyser water is only lukewarm"
+  },
+  {
+    "id": "C0036",
+    "date": "2026-11-28",
+    "flat": "302",
+    "category": "appliance",
+    "description": "Geyser not heating properly"
+  },
+  {
+    "id": "C0037",
+    "date": "2026-11-28",
+    "flat": "405",
+    "category": "plumbing",
+    "description": "Kitchen tap leaking, can't close it properly"
+  },
+  {
+    "id": "C0038",
+    "date": "2026-11-29",
+    "flat": "102",
+    "category": "plumbing",
+    "description": "Water leaking under the bathroom sink"
+  },
+  {
+    "id": "C0039",
+    "date": "2026-11-30",
+    "flat": "408",
+    "category": "plumbing",
+    "description": "Bathroom drain blocked, water standing on the floor"
+  }
+]

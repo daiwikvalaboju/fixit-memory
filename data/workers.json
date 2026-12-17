@@ -1,0 +1,38 @@
+[
+  {
+    "id": "W1",
+    "name": "Ravi Kumar",
+    "trade": "plumber",
+    "visit_cost": 700
+  },
+  {
+    "id": "W2",
+    "name": "Suresh Babu",
+    "trade": "plumber",
+    "visit_cost": 450
+  },
+  {
+    "id": "W3",
+    "name": "Imran Khan",
+    "trade": "electrician",
+    "visit_cost": 650
+  },
+  {
+    "id": "W4",
+    "name": "Naresh Goud",
+    "trade": "electrician",
+    "visit_cost": 400
+  },
+  {
+    "id": "W5",
+    "name": "Lakshmi Devi",
+    "trade": "appliance technician",
+    "visit_cost": 600
+  },
+  {
+    "id": "W6",
+    "name": "Prakash Rao",
+    "trade": "carpenter",
+    "visit_cost": 500
+  }
+]

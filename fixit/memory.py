@@ -11,6 +11,7 @@ The 3 Hindsight operations we use:
 """
 
 import logging
+from concurrent.futures import ThreadPoolExecutor
 
 from hindsight_client import Hindsight
 
@@ -57,11 +58,18 @@ class BuildingMemory:
         # WHY timeout=60: a slow network must not freeze the app for 5 minutes (the library default).
         self.client = client or Hindsight(base_url=settings.hindsight_url,
                                           api_key=settings.hindsight_api_key, timeout=60)
+        # WHY one worker thread: the Hindsight library ties its network connection to the thread that
+        # first used it, but Streamlit runs every click on a different thread ("Timeout context manager
+        # should be used inside a task"). Sending every call through this one thread avoids that.
+        self._worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="hindsight")
+
+    def _call(self, fn, **kwargs):
+        return self._worker.submit(fn, **kwargs).result(timeout=150)
 
     # ---------------------------------------------------------------- setup
     def is_online(self) -> bool:
         try:
-            self.client.get_version()
+            self._call(self.client.get_version)
             self.last_error = None
             return True
         except Exception as e:
@@ -72,13 +80,14 @@ class BuildingMemory:
     def ensure_bank(self):
         """Create the memory bank with a mission. If it already exists, that's fine."""
         try:
-            self.client.create_bank(bank_id=self.bank_id, name="Building repairs", mission=BANK_MISSION)
+            self._call(self.client.create_bank, bank_id=self.bank_id, name="Building repairs", mission=BANK_MISSION)
         except Exception as e:  # usually "bank already exists"; logged in case it's something else
             log.info("create_bank(%s) did not create a new bank: %s", self.bank_id, e)
 
     # ---------------------------------------------------------------- retain
     def remember_repair(self, record: dict, flat: dict, worker: dict):
-        self.client.retain(
+        self._call(
+            self.client.retain,
             bank_id=self.bank_id,
             content=repair_to_text(record, flat, worker),
             timestamp=f"{record['date']}T10:00:00Z",   # WHY: lets recall understand "recently"
@@ -92,7 +101,7 @@ class BuildingMemory:
         """Bulk-load history. items = [(record, flat, worker), ...]"""
         for start in range(0, len(items), batch_size):
             chunk = items[start:start + batch_size]
-            self.client.retain_batch(bank_id=self.bank_id, items=[
+            self._call(self.client.retain_batch, bank_id=self.bank_id, items=[
                 {
                     "content": repair_to_text(r, f, w),
                     "timestamp": f"{r['date']}T10:00:00Z",
@@ -108,13 +117,15 @@ class BuildingMemory:
         """Two searches, merged:
         1) this flat's own history (filtered by tag)
         2) similar problems anywhere in the building (same water line, same kind of problem)"""
-        own = self.client.recall(
+        own = self._call(
+            self.client.recall,
             bank_id=self.bank_id,
             query=f"Past {complaint['category']} problems in Flat {complaint['flat']} and whether the fixes lasted",
             tags=[f"flat:{complaint['flat']}"], tags_match="any", budget="mid",
             query_timestamp=f"{complaint['date']}T10:00:00Z",
         )
-        similar = self.client.recall(
+        similar = self._call(
+            self.client.recall,
             bank_id=self.bank_id,
             query=(f"{complaint['category']} problem like \"{complaint['description']}\" on water line "
                    f"{flat['water_line']} or floor {flat['floor']}. Which worker's fix lasted and what was the real cause?"),
@@ -131,4 +142,4 @@ class BuildingMemory:
 
     # ---------------------------------------------------------------- reflect
     def reflect(self, question: str) -> str:
-        return self.client.reflect(bank_id=self.bank_id, query=question, budget="mid").text
+        return self._call(self.client.reflect, bank_id=self.bank_id, query=question, budget="mid").text

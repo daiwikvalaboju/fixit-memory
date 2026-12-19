@@ -20,6 +20,24 @@ Building managers handle hundreds of repair complaints. Nobody remembers which f
 | 🔗 Spots patterns across flats | "Flats 107, 207, 507 on water line 7 all have low pressure: check the main valve" |
 | 👷 Worker report card | "Ravi: 9/10 fixes lasted. Suresh: 4/10." Built from real outcomes |
 | 🚨 Early warning | "Geyser in Flat 205 repaired 3 times. Replacing is cheaper than a 4th repair." |
+| ⚖️ Repair or replace | Compares the real cost of repairing again with replacing; every assumption is shown |
+| 🏢 Building map + flat timeline | All flats coloured by trouble; each flat's repairs on a timeline |
+| 💬 Ask FixIt | Chat with the building's memory: "Which plumber should I trust for wall leaks?" |
+
+### The pages
+
+| Page | What a manager does there |
+|---|---|
+| 🏠 **Dashboard** | Open jobs, repair success rate, repeat problems, money spent on fixes that came back, monthly trends, recent activity |
+| ➕ **Report a problem** | 3 steps: describe it → read FixIt's advice (and the past repairs it used) → assign a worker |
+| 🛠️ **Open jobs** | Assign workers and record the result. *This is how FixIt learns.* |
+| 📚 **Repair history** | Search and filter every repair, see details, download CSV, building map, one flat's story |
+| 💡 **Insights** | Repeat problems, possible shared causes, which fixes last, Ask FixIt chat |
+| 👷 **Workers** | Whose fixes last, repeat rate, average cost (only judged after 3+ jobs) |
+| ⚖️ **Repair or replace** | Real repair costs vs your replacement estimate, with the maths explained |
+| ⚙️ **Settings** | Property, flats, workers, preferences, connection status, demo data, CSV downloads |
+
+**Every number is labelled:** 📊 *Recorded* (counted from your records), 🤖 *AI suggestion*, or 🧮 *Estimate* (a calculation with its assumption shown).
 
 ---
 
@@ -31,11 +49,11 @@ All memory code is in one file: [`fixit/memory.py`](fixit/memory.py).
 |---|---|---|
 | `retain` | Every finished repair (and 4 months of history at setup) | Saves *who did what and whether it lasted*, with a **timestamp** and **tags** (`flat:302`, `line:2`, `worker:W2`, ...) |
 | `recall` | Every new complaint | Two searches: this flat's own history (tag filter) + similar problems anywhere in the building |
-| `reflect` | "Ask the agent" buttons | Thinks over *all* memories: real cause of a repeat problem, shared causes, each worker's strengths |
+| `reflect` | 💬 Ask FixIt chat + "Ask FixIt" buttons | Thinks over *all* memories: real cause of a repeat problem, shared causes, each worker's strengths |
 
 **The learning loop:** complaint → `recall` → LLM suggests worker → repair happens → outcome is `retain`ed → the next similar complaint gets a better answer.
 
-**Log vs memory:** a plain repair log is used for exact counting (report card %, alert counts). Hindsight is used for remembering and reasoning, things a log can't do.
+**Database vs memory:** an SQLite database (`data/runtime/fixit.db`) is the exact record: complaints, repairs, workers, flats and settings. All counts and charts come from it. Hindsight is used for remembering and reasoning, things a database can't do.
 
 ```mermaid
 flowchart LR
@@ -68,12 +86,20 @@ copy .env.example .env        # Mac/Linux: cp .env.example .env
 
 Put your free Groq key in `.env` (get it at https://console.groq.com/keys).
 
-### 2. Start Hindsight (pick one)
+### 2. Connect Hindsight memory
 
-- **Local (needs Docker Desktop):** `docker compose up -d` → API at http://localhost:8888, memory UI at http://localhost:9999
-- **Hindsight Cloud:** sign up, add promo code `MEMHACK1218` in billing, then put the API URL and key in `.env`
+**Recommended: Hindsight Cloud.** Sign up at https://ui.hindsight.ai, apply promo code `MEMHACK1218` under Billing, then click **Connect → Create API Key**. In `.env`:
 
-### 3. Load 4 months of repair history into memory
+```
+HINDSIGHT_URL=https://api.hindsight.ai
+HINDSIGHT_API_KEY=<your Hindsight key>   # not your Groq key
+```
+
+> **Why Cloud?** Hindsight uses an LLM to read every memory it saves. Groq's free plan allows only about 100 requests per day per model, which is not enough to load 128 repairs. Hindsight Cloud runs its own LLM, so this limit doesn't apply.
+
+*Alternative (local, needs Docker Desktop):* `docker compose up -d`, and keep `HINDSIGHT_URL=http://localhost:8888`.
+
+### 3. Load 4 months of repair history into memory (once)
 
 ```bash
 python scripts/seed_memory.py
@@ -81,15 +107,16 @@ python scripts/seed_memory.py
 
 ### 4. Run the app
 
-```bash
-streamlit run app.py
-```
+- **Mac:** double-click **`Start FixIt.command`**. Your browser opens FixIt; close the black window to stop. (First time: right-click → Open.)
+- **Any computer:** `streamlit run app.py`
+
+The first time, FixIt shows a welcome screen: choose **Load the demo building** (the same 4-month history as step 3), or set up your own building in Settings.
 
 ### 5. (Optional) Measure memory OFF vs ON
 
 ```bash
-python scripts/compare.py --limit 10   # quick
-python scripts/compare.py              # full run, results appear in the app's "Proof" tab
+python scripts/compare.py --limit 15   # stays within Groq's free daily limit
+python scripts/compare.py              # full run; results appear under Insights → "Does memory really help?"
 ```
 
 ### Tests (no keys needed)
@@ -121,20 +148,26 @@ Hidden facts the agent has to discover by itself:
 
 ```
 fixit-memory/
-├── app.py                 # Streamlit page: 4 tabs + Memory ON/OFF switch
+├── app.py                 # builds the sidebar menu and runs the chosen page
+├── Start FixIt.command    # Mac: double-click to start the app
+├── .streamlit/config.toml # app colours
+├── assets/logo.svg
 ├── fixit/
 │   ├── memory.py          # ALL Hindsight calls (retain / recall / reflect)
 │   ├── agent.py           # suggest() and record_result(): the learning loop
-│   ├── llm.py             # Groq + JSON validation + retries
-│   ├── insights.py        # patterns, early warnings, report card (exact counting)
-│   ├── store.py           # repair log + data loading
-│   ├── seed.py            # loads history into log + memory
-│   └── config.py          # settings from .env
+│   ├── llm.py             # Groq + JSON validation + retries + friendly error messages
+│   ├── db.py              # SQLite database: complaints, repairs, workers, flats, settings
+│   ├── insights.py        # repeat problems, shared causes, best fixes, repair vs replace, worker stats
+│   ├── ui.py              # design system: colours, cards, labels, charts
+│   ├── views/             # one file per page (dashboard, report, jobs, history, ...)
+│   ├── store.py           # JSON data loading + simple log used by compare.py
+│   ├── seed.py            # loads repairs into memory
+│   └── config.py          # settings from .env, database path, log file
 ├── scripts/
 │   ├── seed_memory.py     # step 3
 │   └── compare.py         # memory OFF vs ON simulation
 ├── data/                  # generated building, workers, history, complaints
-├── tests/test_fixit.py    # offline tests with fake Hindsight + fake LLM
+├── tests/                 # 30 offline tests: agent, database, every page, forms, failures
 └── docker-compose.yml     # local Hindsight server using Groq
 ```
 
@@ -143,7 +176,11 @@ fixit-memory/
 - The LLM must return JSON matching a Pydantic schema **and** pick a worker of the right trade. If not, it is told what was wrong and retried (3 times).
 - If the LLM still fails, a backup rule picks the worker with the best real success rate from the log, and the UI says so.
 - If Hindsight is down, the agent still answers (without history) and says so clearly.
-- Unknown flats, empty descriptions and invalid results are rejected.
+- Without a Groq key, everything still works except AI advice; FixIt picks the worker with the best record.
+- Complaints are saved **before** the AI is asked, so nothing is lost if the AI is slow or fails.
+- Clicking Submit twice creates one complaint, not two; a finished job can't be completed twice.
+- Unknown flats, short descriptions, negative costs and invalid results are rejected with a clear message.
+- Technical errors are written to `data/runtime/fixit.log`; customers see plain-language messages. Keys are never shown.
 
 ## Built with
 

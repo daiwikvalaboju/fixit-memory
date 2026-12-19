@@ -26,12 +26,25 @@ def extract_json(text: str) -> dict:
     return json.loads(match.group(0))
 
 
+def friendly_ai_error(error) -> str:
+    """Turns a technical AI error into a sentence a building manager understands."""
+    text = str(error).lower()
+    if "groq_api_key" in text or "api key" in text or "401" in text or "invalid_api_key" in text:
+        return "AI advice is switched off because the AI key is missing or wrong. Ask your developer to check the .env file."
+    if "rate" in text or "429" in text or "quota" in text or "limit" in text:
+        return "The AI is busy right now (free plan limit reached). Please try again in a minute or two."
+    if "timeout" in text or "timed out" in text or "connect" in text or "network" in text:
+        return "Couldn't reach the AI service. Please check the internet connection and try again."
+    return "The AI couldn't give an answer this time. Please try again."
+
+
 class GroqLLM:
     def __init__(self, model: str = settings.groq_model, api_key: str = settings.groq_api_key):
         from groq import Groq   # imported here so the tests can run without the package configured
         if not api_key:
             raise LLMError("GROQ_API_KEY is missing. Put it in your .env file.")
-        self.client = Groq(api_key=api_key)
+        # WHY timeout/max_retries: never leave the customer waiting forever on a slow network.
+        self.client = Groq(api_key=api_key, timeout=25, max_retries=1)
         self.model = model
 
     def complete(self, messages: list[dict]) -> str:

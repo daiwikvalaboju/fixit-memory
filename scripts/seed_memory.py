@@ -6,6 +6,7 @@ Run from the project folder:
 """
 
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # so "import fixit" works
@@ -18,7 +19,13 @@ if __name__ == "__main__":
     _, flats = load_building()
     workers = load_workers()
     memory = BuildingMemory()
-    if not memory.is_online():
+    # WHY: Hindsight needs about a minute to start after "docker compose up", so wait up to 3 minutes.
+    for attempt in range(36):
+        if memory.is_online():
+            break
+        print("Waiting for Hindsight to start...")
+        time.sleep(5)
+    else:
         sys.exit("Hindsight is not reachable. Start it first (see README, step 2).")
     count = load_history(memory, RepairLog(), flats, workers)
     print(f"Loaded {count} past repairs into bank '{memory.bank_id}'.")

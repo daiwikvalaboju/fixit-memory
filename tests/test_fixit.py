@@ -153,7 +153,7 @@ def test_memory_down_still_answers(world):
 
     agent = FixItAgent(FakeLLM(workers), BuildingMemory("x", Broken()), flats, workers, log)
     answer = agent.suggest(LEAK_302)
-    assert "Memory unavailable" in answer.note and answer.memories == []
+    assert "couldn't reach its memory" in answer.note and answer.memories == []
 
 
 def test_bad_inputs_are_rejected(world):
@@ -200,3 +200,13 @@ def test_compare_simulation_runs(world, tmp_path):
                        complaints, truth, workers, learn=learn)
         assert res["total_visits"] >= len(complaints)
         assert res["repeat_visits"] == res["total_visits"] - len(complaints)
+
+
+def test_building_numbers():
+    from fixit.insights import flat_stats, money_wasted
+    _, flats = load_building()
+    history = load_json("history.json")
+    rows = flat_stats(history, flats)
+    assert len(rows) == 50
+    assert sum(r["repairs"] for r in rows) == len(history)
+    assert money_wasted(history) == sum(r["cost"] for r in history if r["outcome"] == "came_back")

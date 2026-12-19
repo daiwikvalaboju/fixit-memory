@@ -11,3 +11,13 @@ def load_history(memory, log, flats, workers, history=None):
         memory.ensure_bank()
         memory.remember_many([(r, flats[r["flat"]], workers[r["worker_id"]]) for r in history])
     return len(history)
+
+
+def remember_all(memory, records, flats, workers):
+    """Copies repair records into memory (used by Settings → Connections).
+    Saving the same repair twice is safe: each repair's id is used as its memory document id."""
+    memory.ensure_bank()
+    items = [(r, flats[r["flat"]], workers[r["worker_id"]]) for r in records
+             if r["flat"] in flats and r["worker_id"] in workers]
+    memory.remember_many(items)
+    return len(items)

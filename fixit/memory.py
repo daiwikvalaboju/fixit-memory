@@ -10,9 +10,14 @@ The 3 Hindsight operations we use:
   reflect -> ask Hindsight to think over ALL memories (patterns, worker strengths)
 """
 
+import logging
+
 from hindsight_client import Hindsight
 
-from .config import settings
+from .config import log, settings
+
+# WHY: the Hindsight library prints harmless "Unclosed client session" warnings that scare users.
+logging.getLogger("asyncio").setLevel(logging.CRITICAL)
 
 BANK_MISSION = (
     "You are the maintenance memory of an apartment building. Remember which problems happen "
@@ -48,24 +53,28 @@ def repair_tags(record: dict, flat: dict) -> list[str]:
 class BuildingMemory:
     def __init__(self, bank_id: str = settings.bank_id, client: Hindsight | None = None):
         self.bank_id = bank_id
+        self.last_error = None           # the most recent technical error (shown in Settings, logged)
+        # WHY timeout=60: a slow network must not freeze the app for 5 minutes (the library default).
         self.client = client or Hindsight(base_url=settings.hindsight_url,
-                                          api_key=settings.hindsight_api_key)
+                                          api_key=settings.hindsight_api_key, timeout=60)
 
     # ---------------------------------------------------------------- setup
     def is_online(self) -> bool:
         try:
             self.client.get_version()
+            self.last_error = None
             return True
-        except Exception:
+        except Exception as e:
+            self.last_error = f"{e.__class__.__name__}: {e}"
+            log.warning("Hindsight not reachable at %s: %s", settings.hindsight_url, self.last_error)
             return False
 
     def ensure_bank(self):
         """Create the memory bank with a mission. If it already exists, that's fine."""
         try:
-            self.client.create_bank(bank_id=self.bank_id, name="Green Meadows repairs",
-                                    mission=BANK_MISSION)
-        except Exception:
-            pass  # bank already exists
+            self.client.create_bank(bank_id=self.bank_id, name="Building repairs", mission=BANK_MISSION)
+        except Exception as e:  # usually "bank already exists"; logged in case it's something else
+            log.info("create_bank(%s) did not create a new bank: %s", self.bank_id, e)
 
     # ---------------------------------------------------------------- retain
     def remember_repair(self, record: dict, flat: dict, worker: dict):
